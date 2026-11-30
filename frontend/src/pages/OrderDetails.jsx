@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import API from "../services/api";
+import API, { IMAGE_URL } from "../services/api";
 
 export default function OrderDetails() {
   const { id } = useParams();
@@ -39,7 +39,7 @@ export default function OrderDetails() {
 
     if (!filename) return "";
 
-    return `http://localhost:3635/uploads/${encodeURIComponent(filename)}`;
+    return `${IMAGE_URL}/uploads/${encodeURIComponent(filename)}`;
   };
 
   if (error) {
@@ -49,8 +49,7 @@ export default function OrderDetails() {
           <p className="text-sm text-red-600">{error}</p>
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 px-5 py-2 bg-black text-white text-sm"
-          >
+            className="mt-4 px-5 py-2 bg-black text-white text-sm">
             Try Again
           </button>
         </div>
@@ -138,8 +137,7 @@ export default function OrderDetails() {
               {items.map((item, index) => (
                 <div
                   key={item._id || item.product || index}
-                  className="flex gap-5 py-6"
-                >
+                  className="flex gap-5 py-6">
                   {/* Product Image */}
                   <div className="w-24 h-28 sm:w-32 sm:h-36 bg-gray-100 shrink-0 overflow-hidden flex items-center justify-center">
                     {item.image ? (

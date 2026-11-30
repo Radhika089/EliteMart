@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import API from "../services/api";
+import API, { IMAGE_URL } from "../services/api";
 import { useNavigate } from "react-router-dom";
 
 export default function ProductCard({ product }) {
@@ -99,8 +99,7 @@ export default function ProductCard({ product }) {
           aria-label="Add to wishlist"
           className={`absolute top-3 right-3 z-10 w-9 h-9 flex items-center justify-center rounded-full bg-white text-lg shadow-sm transition-all duration-200 ${
             wishlist ? "text-red-500" : "text-gray-700 hover:text-red-500"
-          }`}
-        >
+          }`}>
           {wishlist ? "♥" : "♡"}
         </button>
 
@@ -111,15 +110,14 @@ export default function ProductCard({ product }) {
         </span>
 
         <img
-          src={`http://localhost:3635/uploads/${product.image}`}
+          src={`${IMAGE_URL}/uploads/${product.image}`}
           alt={product.name}
           className="w-full h-full object-contain p-5 group-hover:scale-105 transition-transform duration-500"
         />
 
         <button
           onClick={handleProductDetails}
-          className="absolute bottom-0 left-0 right-0 bg-black text-white py-3 text-xs font-medium uppercase tracking-wider opacity-0 translate-y-full group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
-        >
+          className="absolute bottom-0 left-0 right-0 bg-black text-white py-3 text-xs font-medium uppercase tracking-wider opacity-0 translate-y-full group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
           View Details
         </button>
       </div>
@@ -148,8 +146,7 @@ export default function ProductCard({ product }) {
                   star <= Number(product.rating || 0)
                     ? "text-black"
                     : "text-gray-300"
-                }
-              >
+                }>
                 ★
               </span>
             ))}
@@ -166,8 +163,7 @@ export default function ProductCard({ product }) {
           <p
             className={`text-[10px] uppercase tracking-wide font-medium ${
               product.stock > 0 ? "text-gray-500" : "text-red-500"
-            }`}
-          >
+            }`}>
             {product.stock > 0 ? "In Stock" : "Out of Stock"}
           </p>
         </div>
@@ -175,8 +171,7 @@ export default function ProductCard({ product }) {
         <button
           onClick={handleAddToCart}
           disabled={product.stock === 0}
-          className="w-full mt-4 bg-black text-white py-3 text-xs font-medium uppercase tracking-wider hover:bg-gray-800 transition disabled:bg-gray-300 disabled:cursor-not-allowed"
-        >
+          className="w-full mt-4 bg-black text-white py-3 text-xs font-medium uppercase tracking-wider hover:bg-gray-800 transition disabled:bg-gray-300 disabled:cursor-not-allowed">
           {product.stock > 0 ? "Add to Cart" : "Out of Stock"}
         </button>
       </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { FiEdit3, FiImage, FiTag, FiBox } from "react-icons/fi";
-import API from "../services/api";
+import API, { IMAGE_URL } from "../services/api";
 import { useNavigate, useParams } from "react-router-dom";
 
 export default function EditProduct() {
@@ -159,8 +159,7 @@ export default function EditProduct() {
                         ...product,
                         category: e.target.value,
                       })
-                    }
-                  >
+                    }>
                     <option value="">Select Category</option>
                     <option value="clothing">Clothing</option>
                     <option value="electronics">Electronics</option>
@@ -239,7 +238,7 @@ export default function EditProduct() {
                       </p>
 
                       <img
-                        src={`http://localhost:3635/uploads/${product.image}`}
+                        src={`${IMAGE_URL}/uploads/${product.image}`}
                         alt={product.name}
                         className="w-24 h-24 object-cover rounded-xl border"
                       />
@@ -294,8 +293,7 @@ export default function EditProduct() {
                     product.isActive
                       ? "border-green-500 bg-green-50 text-green-700"
                       : "border-slate-300 bg-white text-slate-600"
-                  }`}
-                >
+                  }`}>
                   <input
                     type="radio"
                     name="status"
@@ -318,8 +316,7 @@ export default function EditProduct() {
                     !product.isActive
                       ? "border-red-500 bg-red-50 text-red-700"
                       : "border-slate-300 bg-white text-slate-600"
-                  }`}
-                >
+                  }`}>
                   <input
                     type="radio"
                     name="status"
@@ -343,15 +340,13 @@ export default function EditProduct() {
               <button
                 onClick={() => navigate("/admin/products")}
                 type="button"
-                className="px-6 py-3 border border-slate-300 rounded-xl text-slate-700 font-medium hover:bg-slate-100 transition"
-              >
+                className="px-6 py-3 border border-slate-300 rounded-xl text-slate-700 font-medium hover:bg-slate-100 transition">
                 Cancel
               </button>
 
               <button
                 type="submit"
-                className="px-6 py-3 bg-linear-to-r from-[#192642] to-blue-600 text-white rounded-xl font-semibold shadow-lg hover:from-blue-700 hover:to-purple-600 transition"
-              >
+                className="px-6 py-3 bg-linear-to-r from-[#192642] to-blue-600 text-white rounded-xl font-semibold shadow-lg hover:from-blue-700 hover:to-purple-600 transition">
                 Update Product
               </button>
             </div>

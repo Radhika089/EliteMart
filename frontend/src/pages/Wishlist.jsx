@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import API from "../services/api";
+import API, { IMAGE_URL } from "../services/api";
 import { useNavigate } from "react-router-dom";
 
 export default function Wishlist() {
@@ -100,8 +100,7 @@ export default function Wishlist() {
             {wishlist.length > 0 && (
               <button
                 onClick={handleClearWishlist}
-                className="text-sm text-black underline underline-offset-4 hover:text-gray-500 transition"
-              >
+                className="text-sm text-black underline underline-offset-4 hover:text-gray-500 transition">
                 Clear all
               </button>
             )}
@@ -134,7 +133,7 @@ export default function Wishlist() {
                   </div>
 
                   <img
-                    src={`http://localhost:3635/uploads/${product.image}`}
+                    src={`${IMAGE_URL}/uploads/${product.image}`}
                     alt={product.name}
                     className="w-full h-full object-contain p-5 group-hover:scale-105 transition-transform duration-500"
                   />
@@ -174,16 +173,14 @@ export default function Wishlist() {
                     <span
                       className={`text-[11px] ${
                         product.stock > 0 ? "text-gray-600" : "text-red-600"
-                      }`}
-                    >
+                      }`}>
                       {product.stock > 0 ? "In Stock" : "Out of Stock"}
                     </span>
                   </div>
 
                   <button
                     onClick={() => handleRemove(product._id)}
-                    className="w-full mt-4 h-10 border border-black text-black text-xs font-medium hover:bg-black hover:text-white transition"
-                  >
+                    className="w-full mt-4 h-10 border border-black text-black text-xs font-medium hover:bg-black hover:text-white transition">
                     REMOVE
                   </button>
                 </div>

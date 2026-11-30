@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import API from "../services/api";
+import API, { IMAGE_URL } from "../services/api";
 import { useNavigate } from "react-router-dom";
 
 export default function Cart() {
@@ -110,13 +110,12 @@ export default function Cart() {
                 {validCart.map((item) => (
                   <div
                     key={item.product._id}
-                    className="py-6 border-b border-gray-200 last:border-b-0"
-                  >
+                    className="py-6 border-b border-gray-200 last:border-b-0">
                     <div className="flex gap-5">
                       {/* Product Image */}
                       <div className="w-28 h-36 sm:w-36 sm:h-44 bg-gray-100 shrink-0 overflow-hidden">
                         <img
-                          src={`http://localhost:3635/uploads/${item.product.image}`}
+                          src={`${IMAGE_URL}/uploads/${product.image}`}
                           alt={item.product.name}
                           className="w-full h-full object-contain p-3"
                         />
@@ -148,8 +147,7 @@ export default function Cart() {
                             <button
                               onClick={() => handleDecrease(item)}
                               disabled={item.quantity <= 1}
-                              className="w-9 h-9 text-lg text-black hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300 transition"
-                            >
+                              className="w-9 h-9 text-lg text-black hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300 transition">
                               −
                             </button>
 
@@ -159,8 +157,7 @@ export default function Cart() {
 
                             <button
                               onClick={() => handleIncrease(item)}
-                              className="w-9 h-9 text-lg text-black hover:bg-gray-100 transition"
-                            >
+                              className="w-9 h-9 text-lg text-black hover:bg-gray-100 transition">
                               +
                             </button>
                           </div>
@@ -169,8 +166,7 @@ export default function Cart() {
                         {/* Remove */}
                         <button
                           onClick={() => handleRemove(item)}
-                          className="mt-5 text-xs text-black underline underline-offset-4 hover:text-gray-500 transition"
-                        >
+                          className="mt-5 text-xs text-black underline underline-offset-4 hover:text-gray-500 transition">
                           Remove
                         </button>
                       </div>
@@ -206,8 +202,7 @@ export default function Cart() {
 
                 <button
                   onClick={() => navigate("/checkout")}
-                  className="w-full h-12 mt-7 bg-black text-white text-sm font-medium hover:bg-gray-800 transition"
-                >
+                  className="w-full h-12 mt-7 bg-black text-white text-sm font-medium hover:bg-gray-800 transition">
                   PROCEED TO CHECKOUT
                 </button>
               </div>
