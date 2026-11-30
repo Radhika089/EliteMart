@@ -15,10 +15,7 @@ const app = express();
 // app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://elitemart-ecommerce-mu.vercel.app",
-    ],
+    origin: ["http://localhost:5173", "https://elitemart-store.vercel.app"],
     credentials: true,
   }),
 );
