@@ -115,7 +115,7 @@ export default function Cart() {
                       {/* Product Image */}
                       <div className="w-28 h-36 sm:w-36 sm:h-44 bg-gray-100 shrink-0 overflow-hidden">
                         <img
-                          src={`${IMAGE_URL}/uploads/${product.image}`}
+                          src={`${IMAGE_URL}/uploads/${item.product.image}`}
                           alt={item.product.name}
                           className="w-full h-full object-contain p-3"
                         />
