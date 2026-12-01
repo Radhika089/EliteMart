@@ -1,21 +1,17 @@
-
 import { useNavigate } from "react-router-dom";
 
-const IMAGE_BASE_URL = "http://localhost:3635/uploads";
-
+import { IMAGE_URL } from "../services/api";
 
 function getImageUrl(image) {
   if (!image) return "";
 
-  
   if (image.startsWith("http://") || image.startsWith("https://")) {
     return image;
   }
 
-  
   const filename = image.replace(/\\/g, "/").split("/").pop();
 
-  return `${IMAGE_BASE_URL}/${filename}`;
+  return `${IMAGE_URL}/uploads/${encodeURIComponent(filename)}`;
 }
 
 export default function Ordercard({ order }) {
@@ -23,15 +19,11 @@ export default function Ordercard({ order }) {
 
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-
-      
       <div className="p-5 border-b border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <p className="text-sm text-slate-500">Order ID</p>
 
-          <p className="font-semibold text-slate-700 break-all">
-            {order._id}
-          </p>
+          <p className="font-semibold text-slate-700 break-all">{order._id}</p>
         </div>
 
         <div className="flex items-center gap-4">
@@ -49,14 +41,11 @@ export default function Ordercard({ order }) {
         </div>
       </div>
 
-  
       <div className="p-5 space-y-4">
         {(order.items || []).map((item, index) => (
           <div
             key={`${order._id}-${item._id || item.product || item.name}-${index}`}
-            className="flex flex-col sm:flex-row sm:items-center gap-4 bg-slate-50 rounded-xl p-4"
-          >
-         
+            className="flex flex-col sm:flex-row sm:items-center gap-4 bg-slate-50 rounded-xl p-4">
             <div className="w-24 h-24 shrink-0 bg-white rounded-xl overflow-hidden">
               {item.image ? (
                 <img
@@ -77,7 +66,6 @@ export default function Ordercard({ order }) {
               )}
             </div>
 
-            
             <div className="flex-1">
               <h2 className="text-lg font-semibold text-slate-800">
                 {item.name}
@@ -92,7 +80,6 @@ export default function Ordercard({ order }) {
               </p>
             </div>
 
-         
             <div className="text-left sm:text-right">
               <p className="text-sm text-slate-500">Item Total</p>
 
@@ -123,13 +110,11 @@ export default function Ordercard({ order }) {
           <button
             type="button"
             onClick={() => navigate(`/orders/${order._id}`)}
-            className="mt-3 px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition"
-          >
+            className="mt-3 px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition">
             View Details
           </button>
         </div>
       </div>
-
     </div>
   );
 }
