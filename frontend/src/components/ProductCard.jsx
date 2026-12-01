@@ -39,6 +39,10 @@ export default function ProductCard({ product }) {
     checkWishlist();
   }, [product._id]);
 
+  console.log("Product:", product.name);
+  console.log("Image:", product.image);
+  console.log("Final URL:", `${IMAGE_URL}/uploads/${product.image}`);
+
   const handleAddToCart = async () => {
     try {
       const response = await API.post("/cart", {
